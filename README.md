@@ -7,7 +7,7 @@ An embedded hardware project that uses a **3-channel electret microphone array**
 To localize sound reliably on a 3.3V microcontroller without clipping or losing quiet audio cues, each microphone channel requires a dedicated analog front-end (AFE) that biases, filters, and amplifies microvolt-to-millivolt electret signals into a clean, full-range ADC input.
 
 ### Key Features
-* **3-Channel Microphone Array:** Captures relative amplitude and timing differences across three spatial positions for directional sound localization.
+* **2-Channel Microphone Array:** Captures relative amplitude and timing differences across three spatial positions for directional sound localization.
 * **Custom Analog Front-End:** Single-supply (3.3V) inverting op-amp pre-amplifiers built around the `MCP6002`, biased at $1.65\text{ V}$ mid-rail.
 * **Full Audio Bandwidth:** Engineered to preserve frequencies up to $20\text{ kHz}$ (capturing high-pitched cues like jingling keys) while rejecting DC offset and out-of-band noise.
 * **Hierarchical Schematic Design:** Modular Altium Designer project separating power management (`power.SchDoc`) and analog signal conditioning (`signal.SchDoc`).
@@ -17,7 +17,7 @@ To localize sound reliably on a 3.3V microcontroller without clipping or losing 
 ## System Architecture
 
 ```text
-[ 3x Electret Mics ] ──▶ [ 3-Ch Inverting Pre-Amp (MCP6002) ] ──▶ [ MCU 12-bit ADC ] ──▶ [ Localization Algorithm ] ──▶ [ Ear Actuators ]
+[ 2x Electret Mics ] ──▶ [ 2-Ch Inverting Pre-Amp (MCP6002) ] ──▶ [ MCU 12-bit ADC ] ──▶ [ Localization Algorithm ] ──▶ [ Ear Actuators ]
                                         ▲
                                         │
                         [ Power Regulation (5V / 3.3V) ]
